@@ -6,7 +6,7 @@
 <label>Contraseña<input type="password" required minlength="10" autocomplete="current-password"></label>
 <button>Entrar</button><button value="signup">Crear mi acceso</button></form>
 <main hidden><header><h1>Actividad comercial</h1><div><button id="reload">Actualizar</button><button id="exit">Salir</button></div></header>
-<section id="stats"></section><h2>Consultas web</h2><div id="inbox"></div>
+<section id="stats"></section><h2>Actividad web · últimos 30 días</h2><div id="traffic"></div><h2>Consultas web</h2><div id="inbox"></div>
 <h2>Prospectos</h2><input type="search" placeholder="Buscar negocio, servicio o correo" aria-label="Buscar prospectos"><div id="list"></div></main>
 <script>
 const $=selector=>document.querySelector(selector)
@@ -53,6 +53,25 @@ async function rows(table){
   if(page.length<500)return result
  }
 }
+async function traffic(inquiries){
+ const box=$('#traffic')
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'America/Argentina/Buenos_Aires'})
+ const start=new Date(today+'T00:00:00-03:00')
+ start.setUTCDate(start.getUTCDate()-29)
+ try{
+  const counters=await api('rest/v1/site_counts?day=gte.'+start.toISOString().slice(0,10))
+  const hits=(event,product)=>counters.filter(row=>row.event===event && row.product===product).reduce((sum,row)=>sum+row.hits,0)
+  const views=hits('view','site')
+  const requests=inquiries.filter(row=>new Date(row.created_at)>=start).length
+  box.textContent=views+' vistas · '+requests+' consultas · '+(views?(100*requests/views).toFixed(1)+' consultas por cada 100 vistas':'Sin tasa disponible')
+  const grid=add(box,'section','')
+  for(const name of ['BookFlow','LeadFlow','StockFlow','SupportFlow','DataPilot']){
+   const card=add(grid,'article',name)
+   add(card,'small',hits('demo',name)+' clics en demos')
+   add(card,'small',hits('estimate',name)+' clics desde el cálculo')
+  }
+ }catch{box.textContent='No se pudieron cargar las estadísticas web.'}
+}
 async function refresh(){
  const [contacts,inquiries]=await Promise.all([rows('leads'),rows('inquiries')])
  leads=contacts
@@ -71,6 +90,7 @@ async function refresh(){
   add(box,'p',item.email+' — '+item.notes)
  }
  render()
+ await traffic(inquiries)
  notice('')
 }
 function render(){
