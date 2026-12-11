@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Propuesta comercial · Bruno Viciconte</title><style>*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:4vw;background:#f6f5ee;color:#103731;font:17px/1.5 'DM Sans',Arial,sans-serif}header,footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}a{color:inherit;text-underline-offset:4px}h1{font-size:clamp(42px,6vw,78px);letter-spacing:-.055em;line-height:1.02;max-width:820px;margin:65px 0 24px}h2{line-height:1.1;letter-spacing:-.035em;margin-top:42px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(285px,100%),1fr));gap:16px}article,form{padding:24px;border:1px solid #cfdbcf;border-radius:18px;background:white}article{display:flex;flex-direction:column;gap:12px}article p{flex:1;margin:0}article:first-child,form{background:#103731;color:white}button,.cta{display:inline-block;border:0;background:#c4fa75;color:#12352b;font:inherit;font-weight:bold;cursor:pointer;padding:12px 20px;border-radius:32px;text-decoration:none}input,select,textarea{display:block;width:100%;padding:12px;margin:5px 0 16px;border:1px solid #bbb;border-radius:8px;font:inherit}footer{margin:24px 0}small{font-size:14px}form{max-width:740px}button:disabled{opacity:.6}@media print{.controls{display:none}body{background:white;padding:0}h1{font-size:40px}article:first-child{color:black;background:white}}#detail{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<header>Bruno Viciconte · Desarrollo de software <small>brunoviciconte2112@gmail.com</small></header>
+<div class="controls"><h2>Preparar propuesta</h2>
+<label>Negocio<input id="client" maxlength="150"></label>
+<label>Servicio<select id="service"><option>BookFlow · Turnos online</option><option>LeadFlow · Seguimiento comercial</option><option>StockFlow · Inventario</option><option>SupportFlow · Atención al cliente</option><option>DataPilot · Reportes de Excel</option></select></label>
+<label>Alcance, plazos y condiciones<textarea rows="5" id="scope"></textarea></label>
+<section><label>Implementación USD<input id="amount" type="number" min="0" step=".01"></label><label>Soporte mensual opcional USD<input id="monthly" type="number" min="0" step=".01"></label></section>
+<button id="pdf">Imprimir o guardar PDF</button></div>
+<h1 id="title"></h1><p id="date"></p><h2 id="product"></h2><p id="detail"></p><article id="total"></article>
+<script>
+const products=[["BookFlow","Turnos online","Elegí un horario y comprobá cómo se bloquea al reservarlo.",150,25,"bookflow-demo-c0g0"],["LeadFlow","Seguimiento comercial","Importá un CSV y mové una oportunidad hasta el cierre.",250,40,"leadflow-tcdh"],["StockFlow","Inventario","Registrá una compra y revisá el stock disponible.",200,35,"stockflow-demo-qsb3"],["SupportFlow","Atención al cliente","Seguí un pedido de soporte desde su ingreso hasta la resolución.",200,40,"supportflow-pro-demo"],["DataPilot","Reportes de Excel","Convertí una planilla en un informe y detectá filas con errores.",150,30,""]]
+const scopes=['Una agenda para un profesional, selección de horarios y bloqueo de reservas superpuestas.','Importación CSV, tablero comercial y tareas de seguimiento.','Catálogo, compras y control de existencias.','Registro y seguimiento de solicitudes de soporte.','Validación de una planilla de origen y generación de un reporte.']
+const get=id=>document.getElementById(id)
+function preview(){
+ get('title').textContent='Propuesta para '+(get('client').value.trim()||'tu negocio')
+ get('date').textContent=new Date().toLocaleDateString('es-AR')
+ get('product').textContent=get('service').value
+ get('detail').textContent=get('scope').value
+ get('total').textContent='Implementación USD '+get('amount').value+' · Soporte opcional USD '+get('monthly').value+' por mes'
+}
+function selectProduct(){
+ const index=get('service').selectedIndex
+ get('scope').value=scopes[index]+'\nPlazos y forma de pago a acordar antes del inicio. Servicios externos sujetos a aprobación previa.'
+ get('amount').value=products[index][3]
+ get('monthly').value=products[index][4]
+ preview()
+}
+get('service').onchange=selectProduct
+document.oninput=preview
+get('pdf').onclick=()=>{
+ if(['client','scope','amount','monthly'].some(id=>!get(id).value.trim()||!get(id).checkValidity())) return alert('Completá el negocio, alcance e importes válidos.')
+ window.print()
+}
+selectProduct()
+</script></html>
