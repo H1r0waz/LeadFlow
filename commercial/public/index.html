@@ -39,15 +39,30 @@ img{width:100%;height:100%;max-height:100%;object-fit:cover;object-position:top;
 figcaption{margin-top:24px;gap:6px;flex-wrap:wrap;font-size:13px}
 figcaption button{border-color:transparent;padding:7px 10px}
 #zoom{margin-left:auto;color:#d7deea}
-#projects{padding-block:80px}
-#projects>p{margin:18px 0 40px}
-article{display:grid;grid-template-columns:1fr 1.45fr .9fr;gap:4%;padding:32px 0;border-top:1px solid var(--line)}
-article small{display:block;color:#58677e;font-size:14px;margin-bottom:8px}
-article div:first-child small{font-weight:700;color:#39578b}
-article p{margin:0 0 13px}
-article strong{font-size:20px;letter-spacing:-.04em}
-article a{display:inline-block;margin:4px 16px 0 0;font-weight:600;font-size:15px;color:#224f99}
-article div:last-child a{background:#e7edf6;border-radius:7px;padding:9px 14px;margin-right:0}
+#projects{padding-block:clamp(42px,6vw,90px)}
+#projects h2{font-size:clamp(34px,4vw,50px)}
+#projects>p{margin:12px 0 32px}
+.catalog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
+.catalog article{grid-column:span 2;background:white;border:1px solid #dce2eb;border-radius:18px;box-shadow:0 6px 22px #101b3008;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:0}
+.catalog article:nth-child(n+4){grid-column:span 3}
+.shot{display:block;aspect-ratio:2.1;padding:7% 7% 0;background:#e4eafd;overflow:hidden}
+article:nth-child(2) .shot{background:#d6eae4}
+article:nth-child(3) .shot{background:#f9e2d4}
+.shot img{display:block;border-radius:8px 8px 0 0;box-shadow:0 4px 20px #10223d26}
+article>div{padding:24px 24px 0}
+article small{display:block;font-size:14px;color:#52637a}
+article h3{margin:5px 0 0;font-size:clamp(23px,2vw,29px)}
+article>div:nth-last-child(2){padding-top:12px;flex:1}
+article p{margin:0;font-size:16px}
+article>div:last-child{border-top:1px solid #e3e7ee;margin:20px 24px 24px;padding:16px 0 0}
+article strong{display:block;font-size:22px;letter-spacing:-.04em}
+.choices{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.choices a{font-size:14px;font-weight:600}
+.choices [data-product]{background:var(--ink);color:white;padding:11px 15px;border-radius:8px}
+.choices [data-product]:hover{background:#293d61;text-decoration:none}
+#projects aside{font-size:14px;color:#52637a;margin-top:22px}
+@media(max-width:1050px){.catalog article{grid-column:span 3}.catalog article:last-child{grid-column:span 6}}
+@media(max-width:690px){.catalog{display:flex;flex-direction:column}}
 #consulta{align-items:start;grid-template-columns:1fr 1fr}
 #consulta a{color:var(--peach);overflow-wrap:anywhere}
 form{font-size:15px}
@@ -96,36 +111,31 @@ figcaption button{padding:6px;font-size:13px}
 </section>
 <section id="projects">
 <h2 data-en="Services and pricing">Servicios y precios</h2>
-<p data-en="These are my personal projects. Use sample data only. Some demos require an account or take a minute to load.">Son proyectos personales. Usá datos ficticios. Algunas demos requieren una cuenta o tardan un minuto en abrir.</p>
-<article>
+<p data-en="Choose a service to explore. The final quote depends on the features you need.">Elegí qué querés resolver. El presupuesto final depende de las funciones que necesites.</p>
+<div class="catalog">
+<article><a class="shot" href="https://raw.githubusercontent.com/H1r0waz/BookFlow/main/docs/screenshots/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/H1r0waz/BookFlow/main/docs/screenshots/dashboard.png" alt="BookFlow ↗"></a>
 <div><small>BookFlow</small><h3 data-en="Online booking">Turnos online</h3></div>
 <div><p data-en="Let customers pick a free slot. Once booked, it disappears from the available times.">Compartí un enlace con los horarios libres. Cuando alguien reserva, ese turno deja de estar disponible.</p>
-<a target="_blank" rel="noopener" href="https://bookflow-demo-c0g0.onrender.com" data-en="Try demo ↗">Probar demo ↗</a>
-<a href="https://raw.githubusercontent.com/H1r0waz/BookFlow/main/docs/screenshots/dashboard.png" target="_blank" rel="noopener" data-en="Screenshot ↗">Ver captura ↗</a>
 </div>
 <div><strong data-en="From USD 150">Desde USD 150</strong>
 <small data-en="Optional support from USD 25/mo">Soporte opcional desde USD 25/mes</small>
-<a href="#consulta" data-product="BookFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a></div>
+<div class="choices"><a href="#consulta" data-product="BookFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a><a target="_blank" rel="noopener" href="https://bookflow-demo-c0g0.onrender.com" data-en="Try demo ↗">Probar demo ↗</a></div></div>
 </article>
-<article>
+<article><a class="shot" href="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png" alt="LeadFlow ↗"></a>
 <div><small>LeadFlow</small><h3 data-en="Sales follow-up">Seguimiento comercial</h3></div>
 <div><p data-en="Import contacts from CSV and see which leads need a call or a quote.">Importá contactos desde un CSV y revisá a quién llamar y qué presupuestos quedan pendientes.</p>
-<a target="_blank" rel="noopener" href="https://leadflow-tcdh.onrender.com" data-en="Try demo ↗">Probar demo ↗</a>
-<a href="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png" target="_blank" rel="noopener" data-en="Screenshot ↗">Ver captura ↗</a>
 </div>
 <div><strong data-en="From USD 250">Desde USD 250</strong>
 <small data-en="Optional support from USD 40/mo">Soporte opcional desde USD 40/mes</small>
-<a href="#consulta" data-product="LeadFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a></div>
+<div class="choices"><a href="#consulta" data-product="LeadFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a><a target="_blank" rel="noopener" href="https://leadflow-tcdh.onrender.com" data-en="Try demo ↗">Probar demo ↗</a></div></div>
 </article>
-<article>
+<article><a class="shot" href="https://raw.githubusercontent.com/H1r0waz/StockFlow/main/docs/screenshots/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/H1r0waz/StockFlow/main/docs/screenshots/dashboard.png" alt="StockFlow ↗"></a>
 <div><small>StockFlow</small><h3 data-en="Inventory">Inventario</h3></div>
 <div><p data-en="Record a purchase and see how many units are left on the shelf.">Registrá una compra y consultá cuántas unidades quedan de cada producto.</p>
-<a target="_blank" rel="noopener" href="https://stockflow-demo-qsb3.onrender.com" data-en="Try demo ↗">Probar demo ↗</a>
-<a href="https://raw.githubusercontent.com/H1r0waz/StockFlow/main/docs/screenshots/dashboard.png" target="_blank" rel="noopener" data-en="Screenshot ↗">Ver captura ↗</a>
 </div>
 <div><strong data-en="From USD 200">Desde USD 200</strong>
 <small data-en="Optional support from USD 35/mo">Soporte opcional desde USD 35/mes</small>
-<a href="#consulta" data-product="StockFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a></div>
+<div class="choices"><a href="#consulta" data-product="StockFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a><a target="_blank" rel="noopener" href="https://stockflow-demo-qsb3.onrender.com" data-en="Try demo ↗">Probar demo ↗</a></div></div>
 </article>
 <article>
 <div><small>SupportFlow</small><h3 data-en="Customer support">Atención al cliente</h3></div>
@@ -134,7 +144,7 @@ figcaption button{padding:6px;font-size:13px}
 </div>
 <div><strong data-en="From USD 200">Desde USD 200</strong>
 <small data-en="Optional support from USD 40/mo">Soporte opcional desde USD 40/mes</small>
-<a href="#consulta" data-product="SupportFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a></div>
+<div class="choices"><a href="#consulta" data-product="SupportFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a></div></div>
 </article>
 <article>
 <div><small>DataPilot</small><h3 data-en="Excel reports">Reportes de Excel</h3></div>
@@ -143,8 +153,10 @@ figcaption button{padding:6px;font-size:13px}
 </div>
 <div><strong data-en="From USD 150">Desde USD 150</strong>
 <small data-en="Optional support from USD 30/mo">Soporte opcional desde USD 30/mes</small>
-<a href="#consulta" data-product="DataPilot" data-en="Request a walkthrough →">Pedir demo guiada →</a></div>
+<div class="choices"><a href="#consulta" data-product="DataPilot" data-en="Request a walkthrough →">Pedir demo guiada →</a></div></div>
 </article>
+</div>
+<aside data-en="These demos are personal projects. Use sample data only. Some require an account or take a minute to load.">Las demos son proyectos personales. Usá datos ficticios. Algunas requieren una cuenta o tardan un minuto en abrir.</aside>
 </section>
 <section id="consulta"><div>
 <h2 data-en="Tell me about your workflow">Contame cómo trabajás</h2>
