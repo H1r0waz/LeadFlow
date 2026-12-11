@@ -17,6 +17,7 @@ function showRate(quote, cached) {
     element.dataset.en = text('en-US')
     element.textContent = document.documentElement.lang === 'en' ? element.dataset.en : element.dataset.es
   }
+  rateNote.dataset.rate = String(rate)
   localize(rateNote, locale => {
     const label = locale === 'en-US' ? 'Official selling rate' : 'Dólar oficial vendedor'
     const backup = cached ? (locale === 'en-US' ? ' · saved rate' : ' · referencia guardada') : ''
