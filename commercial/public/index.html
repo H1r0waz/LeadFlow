@@ -100,11 +100,25 @@ figcaption button{padding:6px;font-size:13px}
 #projects>p.pesos{margin:20px 0 0}
 #projects aside{margin-top:6px}
 @media(min-width:1051px){.hero{grid-template-columns:1fr 1.08fr;padding-block:clamp(65px,6vw,100px)}.hero p{font-size:clamp(18px,1.2vw,21px)}}
+header .brand b{display:grid;place-items:center;width:46px;height:44px;background:var(--peach);border-radius:14px 3px;font-size:22px;letter-spacing:-3px;padding:0 3px 0 0;transform:skew(-7deg)}
+#calculo,#about{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding-block:72px}
+#calculo{background:#e8edf4}
+#calculo select{background:white;color:var(--ink);border-color:#bec9d8}
+.estimate{background:var(--ink);color:white;padding:clamp(22px,4vw,58px);border-radius:20px}
+.estimate p{color:#dae2ef;margin:12px 0 26px}
+.estimate output{display:block;font-size:clamp(22px,3vw,44px);letter-spacing:-.04em;font-weight:700}
+.estimate a{display:inline-block}
+#about a{font-weight:700;text-decoration:underline}
+#about li{padding:12px 0;border-bottom:1px solid var(--line)}
+#about li::marker{font-weight:700;color:#39578b}
+#about ol{padding-left:22px}
+@media(max-width:940px){#calculo,#about{grid-template-columns:1fr;gap:28px;padding-block:44px}header nav{gap:12px}header{flex-wrap:wrap;gap:12px}}
+@media(max-width:610px){header nav a[href="#calculo"]{display:block}header nav{width:100%;justify-content:space-between}header{padding-block:12px}}
 </style>
 </head><body>
 <header>
 <div class="brand"><b>BV</b> Bruno Viciconte</div>
-<nav><a href="#projects" data-en="Services">Servicios</a><a href="#consulta" data-en="Contact">Contacto</a><button id="language" type="button" lang="en">English</button></nav>
+<nav><a href="#about" data-en="About">Sobre mí</a><a href="#calculo" data-en="Calculator">Calculadora</a><a href="#projects" data-en="Services">Servicios</a><a href="#consulta" data-en="Contact">Contacto</a><button id="language" type="button" lang="en">English</button></nav>
 </header>
 <main>
 <section class="hero">
@@ -175,6 +189,24 @@ figcaption button{padding:6px;font-size:13px}
 <p class="pesos"><small id="rate-note" data-en="ARS estimates use Banco Nación’s USD selling rate on Dec 11, 2026 (ARS 1,655 per USD).">Valores en pesos orientativos según dólar billete vendedor del Banco Nación al 11/12/2026 (ARS 1.655 por USD).</small></p>
 <aside data-en="These demos are personal projects. Use sample data only. Some require an account or take a minute to load.">Las demos son proyectos personales. Usá datos ficticios. Algunas requieren una cuenta o tardan un minuto en abrir.</aside>
 </section>
+<section id="calculo">
+<div><h2 data-en="Estimate your budget">Calculá tu presupuesto</h2>
+<p data-en="Start with setup and add the months of support you need. The final quote depends on scope.">Sumá a la implementación los meses de soporte que necesites. El importe final depende del alcance.</p>
+<label><span data-en="Service">Servicio</span><select id="solution"></select></label>
+<label><span data-en="Months of support">Meses de soporte</span><select id="months"><option value="0" data-en="Setup only">Solo implementación</option><option>1</option><option>3</option><option>6</option><option>12</option></select></label></div>
+<div class="estimate"><span data-en="Estimated total from">Total estimado desde</span>
+<output id="sum" aria-live="polite"></output><p id="breakdown"></p>
+<a class="cta" href="#consulta" id="ask" data-en="Discuss this estimate →">Consultar por este cálculo →</a></div>
+</section>
+<section id="about">
+<div><h2 data-en="I’m Bruno Viciconte">Soy Bruno Viciconte</h2>
+<p data-en="I’m an independent software developer based in Buenos Aires. I work directly with small businesses, from our first conversation through delivery and support.">Soy desarrollador independiente en Buenos Aires. Trabajo directamente con comercios y equipos chicos, desde la primera charla hasta la entrega y el soporte.</p>
+<a href="https://github.com/H1r0waz" target="_blank" rel="noopener" data-en="Explore my GitHub ↗">Ver proyectos en GitHub ↗</a></div>
+<div><h3 data-en="How I work">Cómo trabajo</h3>
+<ol><li data-en="You show me a real task and we agree on what should change.">Me mostrás una tarea real y definimos qué querés mejorar.</li>
+<li data-en="I send you a written scope, price and timeline before development starts.">Te paso por escrito qué incluye el proyecto, cuánto cuesta y cuándo lo entrego.</li>
+<li data-en="We test a working version together. I walk you through it and we agree on any ongoing support.">Probamos una versión juntos, te enseño a usarla y acordamos si necesitás soporte.</li></ol></div>
+</section>
 <section id="consulta"><div>
 <h2 data-en="Tell me about your workflow">Contame cómo trabajás</h2>
 <p data-en="Tell me which task you want to simplify. I’ll email you to discuss scope, timing and pricing. For a call, suggest two times and your time zone.">Decime qué tarea querés simplificar. Te escribo para definir alcance, plazos y precio. Si preferís una reunión, sugerí dos horarios con tu zona horaria.</p>
@@ -234,7 +266,56 @@ for (const button of previews) {
 }
 const form = document.querySelector('form')
 for (const link of document.querySelectorAll('[data-product]')) {
-  link.onclick = () => { form.elements.service.value = link.dataset.product }
+  link.onclick = () => { clearEstimate(); form.elements.service.value = link.dataset.product }
+}
+const solution = document.querySelector('#solution')
+const months = document.querySelector('#months')
+const cards = Array.from(document.querySelectorAll('.catalog article'))
+const summary = document.querySelector('#breakdown')
+function hit(kind,service){
+  fetch('https://jqxpbcvfponeromiyflj.supabase.co/rest/v1/rpc/site_hit',{
+    method:'POST',keepalive:true,headers:{apikey:'sb_publishable_6VUCuXfn3hbBRgG68telAg_z6OA_ckA','Content-Type':'application/json'},
+    body:JSON.stringify({kind,service})
+  }).catch(()=>{})
+}
+hit('view','site')
+for(const card of cards){
+  const name = card.querySelector('[data-product]').dataset.product
+  solution.add(new Option(name,name))
+  card.querySelector('.choices a[target]')?.addEventListener('click',()=>hit('demo',name))
+}
+document.querySelector('#try').addEventListener('click',()=>hit('demo',document.querySelector('#demo-name').textContent))
+function calculate(){
+  const card = cards[solution.selectedIndex]
+  const [setup,support] = Array.from(card.querySelectorAll('[data-usd]'),item=>Number(item.dataset.usd))
+  const usd = setup + support * Number(months.value)
+  const amount = (usd * Number(document.querySelector('#rate-note').dataset.rate || 1655)).toLocaleString(english?'en-US':'es-AR',{maximumFractionDigits:2})
+  document.querySelector('#sum').textContent = 'USD '+usd+' · ≈ ARS '+amount
+  summary.textContent = (english?'Setup':'Implementación')+' USD '+setup+(Number(months.value)?' + '+months.value+' × USD '+support:'')
+}
+solution.onchange = months.onchange = calculate
+language.addEventListener('click',calculate)
+new MutationObserver(calculate).observe(document.querySelector('#rate-note'),{attributes:true,attributeFilter:['data-rate']})
+calculate()
+document.querySelector('#ask').onclick = () => {
+  hit('estimate',solution.value)
+  form.elements.service.value=solution.value
+  const notes=form.elements.notes
+  const line=solution.value+' · '+months.value+(english?' months of support':' meses de soporte')+' · '+document.querySelector('#sum').textContent
+  const previous=notes.dataset.estimate
+  const rest=previous && notes.value.startsWith(previous)?notes.value.slice(previous.length).trimStart():notes.value
+  if(rest.length+line.length+1<=notes.maxLength){
+    notes.value=line+'\n'+rest
+    notes.dataset.estimate=line
+  }
+}
+form.elements.service.addEventListener('change',clearEstimate)
+function clearEstimate(){
+  const notes=form.elements.notes
+  if(notes.dataset.estimate && notes.value.startsWith(notes.dataset.estimate)){
+    notes.value=notes.value.slice(notes.dataset.estimate.length).trimStart()
+  }
+  delete notes.dataset.estimate
 }
 form.onsubmit = async event => {
   event.preventDefault()
@@ -249,6 +330,7 @@ form.onsubmit = async event => {
     })
     if (!response.ok) throw Error()
     form.reset()
+    delete form.elements.notes.dataset.estimate
     status.textContent = english ? "Thanks! I’ll reply by email." : 'Consulta registrada. Te voy a responder por correo.'
   } catch {
     status.textContent = english ? "Delivery unconfirmed. Please email me directly." : 'No pude confirmar la entrega. Escribime al correo indicado.'
