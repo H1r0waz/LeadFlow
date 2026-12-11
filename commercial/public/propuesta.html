@@ -5,7 +5,7 @@
 <label>Servicio<select id="service"><option>BookFlow · Turnos online</option><option>LeadFlow · Seguimiento comercial</option><option>StockFlow · Inventario</option><option>SupportFlow · Atención al cliente</option><option>DataPilot · Reportes de Excel</option></select></label>
 <label>Alcance, plazos y condiciones<textarea rows="5" id="scope"></textarea></label>
 <section><label>Implementación USD<input id="amount" type="number" min="0" step=".01"></label><label>Soporte mensual opcional USD<input id="monthly" type="number" min="0" step=".01"></label></section>
-<label>Pesos por dólar (referencia inicial BNA venta del 11/12/2026)<input id="rate" type="number" min="0.01" step="0.01" value="1655" required></label>
+<label>Pesos por dólar · <span id="rate-note">Referencia BNA venta del 11/12/2026</span><input id="rate" type="number" min="0.01" step="any" value="1655" required></label>
 <button id="pdf">Imprimir o guardar PDF</button></div>
 <h1 id="title"></h1><p id="date"></p><h2 id="product"></h2><p id="detail"></p><article id="total"></article>
 <script>
@@ -41,4 +41,4 @@ get('pdf').onclick=()=>{
  window.print()
 }
 selectProduct()
-</script></html>
+</script><script src="/rates.js"></script></html>
