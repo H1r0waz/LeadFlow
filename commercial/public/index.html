@@ -9,7 +9,7 @@
 <style>*{box-sizing:border-box}
 :root{--ink:#101b30;--peach:#ffb583;--line:#d8dce2}
 body{margin:0;background:#f8f9fb;color:var(--ink);font:16px/1.6 'DM Sans',Arial,sans-serif}
-header,section,footer{padding-inline:max(5vw,(100vw - 1240px)/2)}
+header,section,footer{padding-inline:max(5vw,(100vw - 1480px)/2)}
 header,footer,nav,.actions,figcaption,.brand{display:flex;align-items:center;gap:24px}
 header,footer,figcaption{justify-content:space-between}
 header,.hero,#consulta{background:var(--ink);color:white}
@@ -45,10 +45,6 @@ figcaption button{border-color:transparent;padding:7px 10px}
 .catalog{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px}
 .catalog article{grid-column:span 2;background:white;border:1px solid #dce2eb;border-radius:18px;box-shadow:0 6px 22px #101b3008;overflow:hidden;display:flex;flex-direction:column;gap:0;padding:0}
 .catalog article:nth-child(n+4){grid-column:span 3}
-.shot{display:block;aspect-ratio:2.1;padding:7% 7% 0;background:#e4eafd;overflow:hidden}
-article:nth-child(2) .shot{background:#d6eae4}
-article:nth-child(3) .shot{background:#f9e2d4}
-.shot img{display:block;border-radius:8px 8px 0 0;box-shadow:0 4px 20px #10223d26}
 article>div{padding:24px 24px 0}
 article small{display:block;font-size:14px;color:#52637a}
 article h3{margin:5px 0 0;font-size:clamp(23px,2vw,29px)}
@@ -86,7 +82,25 @@ figcaption button{padding:6px;font-size:13px}
 #zoom{width:100%;margin-top:6px}
 .actions{font-size:14px}
 .cta{padding:13px}
-}</style>
+}
+.featured,.price-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.featured{padding-bottom:18px;font-size:16px}
+.featured a{color:var(--peach)}
+.switch{display:flex;gap:4px;background:#e7ecf3;border-radius:12px;padding:4px}
+.switch button{background:transparent;color:var(--ink);padding:8px 20px;font-size:14px}
+.switch [aria-pressed=true]{background:var(--ink);color:white}
+[data-currency=USD] .pesos,[data-currency=ARS] .dollars{display:none}
+.catalog article{border-radius:14px;border-top:4px solid #344970}
+.catalog article:nth-child(2){border-top-color:#357565}
+.catalog article:nth-child(3){border-top-color:#bd7044}
+.catalog h3{font-size:clamp(24px,2vw,32px)}
+.catalog strong{font-size:clamp(21px,1.7vw,27px)}
+.catalog article>div:first-child small{font-weight:700;letter-spacing:.04em}
+.catalog article>div:last-child small{margin-top:6px}
+#projects>p.pesos{margin:20px 0 0}
+#projects aside{margin-top:6px}
+@media(min-width:1051px){.hero{grid-template-columns:1fr 1.08fr;padding-block:clamp(65px,6vw,100px)}.hero p{font-size:clamp(18px,1.2vw,21px)}}
+</style>
 </head><body>
 <header>
 <div class="brand"><b>BV</b> Bruno Viciconte</div>
@@ -96,11 +110,12 @@ figcaption button{padding:6px;font-size:13px}
 <section class="hero">
 <div>
 <h1><span data-en="Custom software">Software a medida</span> <em data-en="for your business.">para tu negocio.</em></h1>
-<p data-en="I build tools that let customers book online, help teams follow up on sales and turn spreadsheets into reports.">Desarrollo herramientas para que tus clientes reserven online, tu equipo siga cada venta y tus planillas se conviertan en reportes.</p>
+<p data-en="I work directly with small teams to automate bookings, track sales and turn spreadsheets into reports.">Trabajo con vos para automatizar reservas, organizar ventas y convertir tus planillas en reportes.</p>
 <div class="actions"><a class="cta" href="#consulta" data-en="Get a quote →">Pedir presupuesto →</a>
 <a href="#projects" data-en="Explore demos ↓">Ver demos ↓</a></div>
 </div>
 <figure>
+<div class="featured"><strong id="demo-name">LeadFlow</strong><a id="try" target="_blank" rel="noopener" href="https://leadflow-tcdh.onrender.com" data-en="Try live demo ↗">Probar demo ↗</a></div>
 <a id="preview" href="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png" target="_blank" rel="noopener"><img id="screen" src="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png" alt="LeadFlow"></a>
 <figcaption>
 <button type="button" aria-pressed="true" data-screen="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png">LeadFlow</button>
@@ -110,32 +125,32 @@ figcaption button{padding:6px;font-size:13px}
 </figure>
 </section>
 <section id="projects">
-<h2 data-en="Services and pricing">Servicios y precios</h2>
+<div class="price-head"><h2 data-en="Services and pricing">Servicios y precios</h2><div class="switch"><button type="button" data-money="ARS">ARS</button><button type="button" data-money="USD">USD</button></div></div>
 <p data-en="Choose a service to explore. The final quote depends on the features you need.">Elegí qué querés resolver. El presupuesto final depende de las funciones que necesites.</p>
-<p><small id="rate-note" data-en="ARS estimates use Banco Nación’s USD selling rate on Dec 11, 2026 (ARS 1,655 per USD).">Valores en pesos orientativos según dólar billete vendedor del Banco Nación al 11/12/2026 (ARS 1.655 por USD).</small></p>
+
 <div class="catalog">
-<article><a class="shot" href="https://raw.githubusercontent.com/H1r0waz/BookFlow/main/docs/screenshots/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/H1r0waz/BookFlow/main/docs/screenshots/dashboard.png" alt="BookFlow ↗"></a>
+<article>
 <div><small>BookFlow</small><h3 data-en="Online booking">Turnos online</h3></div>
 <div><p data-en="Let customers pick a free slot. Once booked, it disappears from the available times.">Compartí un enlace con los horarios libres. Cuando alguien reserva, ese turno deja de estar disponible.</p>
 </div>
-<div><strong data-en="From USD 120">Desde USD 120</strong><span data-usd="120" data-en="≈ ARS 198,600">≈ ARS 198.600</span>
-<small data-usd="25" data-en="Optional support from USD 25/mo (≈ ARS 41,375)">Soporte opcional desde USD 25/mes (≈ ARS 41.375)</small>
+<div><strong><span data-en="From">Desde</span> <span class="dollars">USD 120</span><span class="pesos" data-usd="120" data-en="≈ ARS 198,600">≈ ARS 198.600</span></strong>
+<small><span data-en="Optional monthly support from">Soporte mensual opcional desde</span> <span class="dollars">USD 25</span><span class="pesos" data-usd="25" data-en="≈ ARS 41,375">≈ ARS 41.375</span></small>
 <div class="choices"><a href="#consulta" data-product="BookFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a><a target="_blank" rel="noopener" href="https://bookflow-demo-c0g0.onrender.com" data-en="Try demo ↗">Probar demo ↗</a></div></div>
 </article>
-<article><a class="shot" href="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/H1r0waz/LeadFlow/main/docs/images/dashboard.png" alt="LeadFlow ↗"></a>
+<article>
 <div><small>LeadFlow</small><h3 data-en="Sales follow-up">Seguimiento comercial</h3></div>
 <div><p data-en="Import contacts from CSV and see which leads need a call or a quote.">Importá contactos desde un CSV y revisá a quién llamar y qué presupuestos quedan pendientes.</p>
 </div>
-<div><strong data-en="From USD 200">Desde USD 200</strong><span data-usd="200" data-en="≈ ARS 331,000">≈ ARS 331.000</span>
-<small data-usd="40" data-en="Optional support from USD 40/mo (≈ ARS 66,200)">Soporte opcional desde USD 40/mes (≈ ARS 66.200)</small>
+<div><strong><span data-en="From">Desde</span> <span class="dollars">USD 200</span><span class="pesos" data-usd="200" data-en="≈ ARS 331,000">≈ ARS 331.000</span></strong>
+<small><span data-en="Optional monthly support from">Soporte mensual opcional desde</span> <span class="dollars">USD 40</span><span class="pesos" data-usd="40" data-en="≈ ARS 66,200">≈ ARS 66.200</span></small>
 <div class="choices"><a href="#consulta" data-product="LeadFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a><a target="_blank" rel="noopener" href="https://leadflow-tcdh.onrender.com" data-en="Try demo ↗">Probar demo ↗</a></div></div>
 </article>
-<article><a class="shot" href="https://raw.githubusercontent.com/H1r0waz/StockFlow/main/docs/screenshots/dashboard.png" target="_blank" rel="noopener"><img loading="lazy" src="https://raw.githubusercontent.com/H1r0waz/StockFlow/main/docs/screenshots/dashboard.png" alt="StockFlow ↗"></a>
+<article>
 <div><small>StockFlow</small><h3 data-en="Inventory">Inventario</h3></div>
 <div><p data-en="Record a purchase and see how many units are left on the shelf.">Registrá una compra y consultá cuántas unidades quedan de cada producto.</p>
 </div>
-<div><strong data-en="From USD 160">Desde USD 160</strong><span data-usd="160" data-en="≈ ARS 264,800">≈ ARS 264.800</span>
-<small data-usd="35" data-en="Optional support from USD 35/mo (≈ ARS 57,925)">Soporte opcional desde USD 35/mes (≈ ARS 57.925)</small>
+<div><strong><span data-en="From">Desde</span> <span class="dollars">USD 160</span><span class="pesos" data-usd="160" data-en="≈ ARS 264,800">≈ ARS 264.800</span></strong>
+<small><span data-en="Optional monthly support from">Soporte mensual opcional desde</span> <span class="dollars">USD 35</span><span class="pesos" data-usd="35" data-en="≈ ARS 57,925">≈ ARS 57.925</span></small>
 <div class="choices"><a href="#consulta" data-product="StockFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a><a target="_blank" rel="noopener" href="https://stockflow-demo-qsb3.onrender.com" data-en="Try demo ↗">Probar demo ↗</a></div></div>
 </article>
 <article>
@@ -143,8 +158,8 @@ figcaption button{padding:6px;font-size:13px}
 <div><p data-en="Keep each request and its replies together until the issue is resolved.">Reuní cada consulta y sus respuestas en un mismo lugar hasta resolverla.</p>
 
 </div>
-<div><strong data-en="From USD 160">Desde USD 160</strong><span data-usd="160" data-en="≈ ARS 264,800">≈ ARS 264.800</span>
-<small data-usd="40" data-en="Optional support from USD 40/mo (≈ ARS 66,200)">Soporte opcional desde USD 40/mes (≈ ARS 66.200)</small>
+<div><strong><span data-en="From">Desde</span> <span class="dollars">USD 160</span><span class="pesos" data-usd="160" data-en="≈ ARS 264,800">≈ ARS 264.800</span></strong>
+<small><span data-en="Optional monthly support from">Soporte mensual opcional desde</span> <span class="dollars">USD 40</span><span class="pesos" data-usd="40" data-en="≈ ARS 66,200">≈ ARS 66.200</span></small>
 <div class="choices"><a href="#consulta" data-product="SupportFlow" data-en="Request a walkthrough →">Pedir demo guiada →</a></div></div>
 </article>
 <article>
@@ -152,11 +167,12 @@ figcaption button{padding:6px;font-size:13px}
 <div><p data-en="Check a spreadsheet for missing data before sharing the final report.">Detectá datos incompletos en una planilla antes de compartir el informe.</p>
 
 </div>
-<div><strong data-en="From USD 120">Desde USD 120</strong><span data-usd="120" data-en="≈ ARS 198,600">≈ ARS 198.600</span>
-<small data-usd="30" data-en="Optional support from USD 30/mo (≈ ARS 49,650)">Soporte opcional desde USD 30/mes (≈ ARS 49.650)</small>
+<div><strong><span data-en="From">Desde</span> <span class="dollars">USD 120</span><span class="pesos" data-usd="120" data-en="≈ ARS 198,600">≈ ARS 198.600</span></strong>
+<small><span data-en="Optional monthly support from">Soporte mensual opcional desde</span> <span class="dollars">USD 30</span><span class="pesos" data-usd="30" data-en="≈ ARS 49,650">≈ ARS 49.650</span></small>
 <div class="choices"><a href="#consulta" data-product="DataPilot" data-en="Request a walkthrough →">Pedir demo guiada →</a></div></div>
 </article>
 </div>
+<p class="pesos"><small id="rate-note" data-en="ARS estimates use Banco Nación’s USD selling rate on Dec 11, 2026 (ARS 1,655 per USD).">Valores en pesos orientativos según dólar billete vendedor del Banco Nación al 11/12/2026 (ARS 1.655 por USD).</small></p>
 <aside data-en="These demos are personal projects. Use sample data only. Some require an account or take a minute to load.">Las demos son proyectos personales. Usá datos ficticios. Algunas requieren una cuenta o tardan un minuto en abrir.</aside>
 </section>
 <section id="consulta"><div>
@@ -195,12 +211,22 @@ language.onclick = () => {
 }
 translate()
 
+const currencies = document.querySelectorAll('[data-money]')
+function showCurrency(currency) {
+  document.querySelector('#projects').dataset.currency = currency
+  for (const button of currencies) button.setAttribute('aria-pressed', String(button.dataset.money === currency))
+}
+for (const button of currencies) button.onclick = () => showCurrency(button.dataset.money)
+showCurrency(english ? 'USD' : 'ARS')
 const previews = document.querySelectorAll('[data-screen]')
 for (const button of previews) {
   button.onclick = () => {
     const image = document.querySelector('#screen')
     image.src = button.dataset.screen
     image.alt = button.textContent
+    document.querySelector('#demo-name').textContent = image.alt
+    const request = document.querySelector('[data-product="'+image.alt+'"]')
+    document.querySelector('#try').href = request.nextElementSibling.href
     document.querySelector('#preview').href = image.src
     document.querySelector('#zoom').href = image.src
     for (const item of previews) item.setAttribute('aria-pressed', String(item === button))
