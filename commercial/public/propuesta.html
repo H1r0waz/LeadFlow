@@ -5,10 +5,11 @@
 <label>Servicio<select id="service"><option>BookFlow · Turnos online</option><option>LeadFlow · Seguimiento comercial</option><option>StockFlow · Inventario</option><option>SupportFlow · Atención al cliente</option><option>DataPilot · Reportes de Excel</option></select></label>
 <label>Alcance, plazos y condiciones<textarea rows="5" id="scope"></textarea></label>
 <section><label>Implementación USD<input id="amount" type="number" min="0" step=".01"></label><label>Soporte mensual opcional USD<input id="monthly" type="number" min="0" step=".01"></label></section>
+<label>Pesos por dólar (referencia inicial BNA venta del 11/12/2026)<input id="rate" type="number" min="0.01" step="0.01" value="1655" required></label>
 <button id="pdf">Imprimir o guardar PDF</button></div>
 <h1 id="title"></h1><p id="date"></p><h2 id="product"></h2><p id="detail"></p><article id="total"></article>
 <script>
-const products=[["BookFlow","Turnos online","Elegí un horario y comprobá cómo se bloquea al reservarlo.",150,25,"bookflow-demo-c0g0"],["LeadFlow","Seguimiento comercial","Importá un CSV y mové una oportunidad hasta el cierre.",250,40,"leadflow-tcdh"],["StockFlow","Inventario","Registrá una compra y revisá el stock disponible.",200,35,"stockflow-demo-qsb3"],["SupportFlow","Atención al cliente","Seguí un pedido de soporte desde su ingreso hasta la resolución.",200,40,"supportflow-pro-demo"],["DataPilot","Reportes de Excel","Convertí una planilla en un informe y detectá filas con errores.",150,30,""]]
+const products=[["BookFlow","Turnos online","Elegí un horario y comprobá cómo se bloquea al reservarlo.",120,25,"bookflow-demo-c0g0"],["LeadFlow","Seguimiento comercial","Importá un CSV y mové una oportunidad hasta el cierre.",200,40,"leadflow-tcdh"],["StockFlow","Inventario","Registrá una compra y revisá el stock disponible.",160,35,"stockflow-demo-qsb3"],["SupportFlow","Atención al cliente","Seguí un pedido de soporte desde su ingreso hasta la resolución.",160,40,"supportflow-pro-demo"],["DataPilot","Reportes de Excel","Convertí una planilla en un informe y detectá filas con errores.",120,30,""]]
 const scopes=['Una agenda para un profesional, selección de horarios y bloqueo de reservas superpuestas.','Importación CSV, tablero comercial y tareas de seguimiento.','Catálogo, compras y control de existencias.','Registro y seguimiento de solicitudes de soporte.','Validación de una planilla de origen y generación de un reporte.']
 const get=id=>document.getElementById(id)
 function preview(){
@@ -16,7 +17,15 @@ function preview(){
  get('date').textContent=new Date().toLocaleDateString('es-AR')
  get('product').textContent=get('service').value
  get('detail').textContent=get('scope').value
- get('total').textContent='Implementación USD '+get('amount').value+' · Soporte opcional USD '+get('monthly').value+' por mes'
+ const rate = get('rate').valueAsNumber
+ const format = value => value.toLocaleString('es-AR',{maximumFractionDigits:2})
+ function price(id){
+  const usd = get(id).valueAsNumber
+  return 'USD '+format(usd)+' (aprox. ARS '+format(usd*rate)+')'
+ }
+ get('total').textContent = ['amount','monthly','rate'].every(id=>get(id).value && get(id).checkValidity())
+  ? 'Implementación '+price('amount')+' · Soporte opcional '+price('monthly')+' por mes · Cambio utilizado: ARS '+format(rate)+' por USD'
+  : 'Revisá los importes y el tipo de cambio.'
 }
 function selectProduct(){
  const index=get('service').selectedIndex
@@ -28,7 +37,7 @@ function selectProduct(){
 get('service').onchange=selectProduct
 document.oninput=preview
 get('pdf').onclick=()=>{
- if(['client','scope','amount','monthly'].some(id=>!get(id).value.trim()||!get(id).checkValidity())) return alert('Completá el negocio, alcance e importes válidos.')
+ if(['client','scope','amount','monthly','rate'].some(id=>!get(id).value.trim()||!get(id).checkValidity())) return alert('Completá el negocio, alcance e importes válidos.')
  window.print()
 }
 selectProduct()
