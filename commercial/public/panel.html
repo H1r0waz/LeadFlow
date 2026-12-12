@@ -6,7 +6,10 @@
 <label>Contraseña<input type="password" required minlength="10" autocomplete="current-password"></label>
 <button>Entrar</button><button value="signup">Crear mi acceso</button></form>
 <main hidden><header><h1>Actividad comercial</h1><div><button id="reload">Actualizar</button><button id="exit">Salir</button></div></header>
-<section id="stats"></section><h2>Actividad web · últimos 30 días</h2><div id="traffic"></div><h2>Consultas web</h2><div id="inbox"></div>
+<section id="stats"></section>
+<h2 id="radar">Radar de oportunidades</h2>
+<label>Mostrar<select id="scope"><option value="active">Activas</option><option value="requests">Pedidos explícitos</option><option value="archived">Archivadas</option></select></label>
+<div id="opportunities"></div><h2>Actividad web · últimos 30 días</h2><div id="traffic"></div><h2>Consultas web</h2><div id="inbox"></div>
 <h2>Prospectos</h2><input type="search" placeholder="Buscar negocio, servicio o correo" aria-label="Buscar prospectos"><div id="list"></div></main>
 <script>
 const $=selector=>document.querySelector(selector)
@@ -72,6 +75,43 @@ async function traffic(inquiries){
   }
  }catch{box.textContent='No se pudieron cargar las estadísticas web.'}
 }
+async function radar(){
+ const list=$('#opportunities')
+ const filter=$('#scope')
+ try{
+  const items=await rows('radar')
+  items.sort((a,b)=>a.priority-b.priority)
+  function display(){
+   list.replaceChildren()
+   for(const item of items){
+    if(item.active !== (filter.value!=='archived'))continue
+    if(filter.value==='requests' && item.priority===3)continue
+    const box=add(list,'details','')
+    const priority=['','Encaje directo','Validar alcance','Explorar'][item.priority]
+    add(box,'summary',[priority,item.title,item.market].join(' · '))
+    add(box,'p',[item.service,item.published,item.evidence,item.next_step].filter(Boolean).join(' · '))
+    if(item.source.startsWith('https://')){
+     const link=add(box,'a','Ver fuente ↗')
+     link.href=item.source
+     link.target='_blank'
+     link.rel='noopener noreferrer'
+    }
+    const button=add(box,'button',item.active?'Archivar':'Restaurar')
+    button.onclick=async()=>{
+     button.disabled=true
+     try{
+      const [updated]=await api('rest/v1/radar?id=eq.'+item.id,'PATCH',{active:!item.active})
+      item.active=updated.active
+      display()
+     }catch{button.disabled=false;notice('No se pudo confirmar el cambio. Actualizá el panel.')}
+    }
+   }
+   if(!list.children.length)list.textContent='Sin oportunidades en esta vista.'
+  }
+  filter.onchange=display
+  display()
+ }catch{list.textContent='No se pudo cargar el radar. Actualizá el panel.'}
+}
 async function refresh(){
  const [contacts,inquiries]=await Promise.all([rows('leads'),rows('inquiries')])
  leads=contacts
@@ -90,7 +130,7 @@ async function refresh(){
   add(box,'p',item.email+' — '+item.notes)
  }
  render()
- await traffic(inquiries)
+ await Promise.all([traffic(inquiries),radar()])
  notice('')
 }
 function render(){
